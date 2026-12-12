@@ -1,0 +1,48 @@
+# 依赖和本地工具
+node_modules/
+tools-deps/
+.vscode/
+.idea/
+.oil-ui/
+.workbuddy/
+/NVIDIA Corporation/
+/其他版本小抄/
+
+# 运行状态、凭据、签名和备份
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+*.pem
+*.jks
+*.log
+app-log.txt
+accounts.json
+/app/config.json
+*.bak
+*.bak-*
+*.tmp
+
+# 分析、运行脚本和发行包均可重建
+/analysis/
+/src/bilibili.deobf.raw.js
+/src/bilibili.upstream.js
+/src/deobf-stats.json
+/tools/.move-replay-bundle.js
+/app/bilibili.js
+/dist/
+*.asar
+*.asar.*
+*.zip
+*.rar
+*.7z
+
+# 游戏数据和系统缓存
+*.sgs
+*.bin
+/game-bundle/
+/sgsjson/
+__pycache__/
+.DS_Store
+Thumbs.db

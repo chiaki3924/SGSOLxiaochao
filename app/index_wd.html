@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>三国杀</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>window.WDVerSion = "1.0.0";</script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2P49XJN02L"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-2P49XJN02L');
+    </script>
+    <style>
+        :root { --bar-height:30px; --ink:#1e1b2a; --panel:#282436; --text:#f3eff9; --muted:#b9b0c9; --gold:#f0d49a; --violet:#c6b0ec }
+        body { margin:0; overflow:hidden; font:13px/1.45 'Microsoft YaHei UI','PingFang SC',sans-serif; color:var(--text); background:#171520 }
+        #bgDiv { position:absolute; top:0; left:0; width:100%; height:100%; z-index:-3 }
+        #wbContainer { position:absolute; top:var(--bar-height); bottom:0; left:0; width:100% }
+        #wb { width:100%; height:100% }
+        #topDiv { position:fixed; top:0; left:0; width:100%; height:var(--bar-height); display:flex; align-items:center; overflow:hidden; user-select:none; -webkit-app-region:drag; background:var(--ink); box-shadow:inset 0 -1px #463e55 }
+        button { display:flex; align-items:center; justify-content:center; flex:none; cursor:pointer; height:100%; padding:0; border:0; color:var(--muted); background:transparent; font:inherit; transition:background-color .13s,color .13s; -webkit-app-region:no-drag }
+        button:focus { outline:1px solid var(--violet); outline-offset:-2px }
+        button:focus:not(:focus-visible) { outline:none }
+        button:hover { color:var(--text); background:#383249 }
+        button:active { background:#494059 }
+        #setting { padding:0 10px 0 6px; gap:6px; color:var(--gold) }
+        #icon { height:22px; width:22px; border-radius:5px; -webkit-user-drag:none }
+        #WDVerSion { font:600 15px/1.4 'Songti SC',SimSun,serif; color:var(--gold); letter-spacing:1px; margin-right:3px }
+        #setting svg { color:var(--muted); margin-left:-2px }
+        .menu-label { color:var(--text) }
+        .identity { display:flex; align-items:center; min-width:0; margin-right:15px; border-left:1px solid #554b65; height:15px; gap:9px; padding-left:13px }
+        #profile { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; max-width:36vw }
+        #channel { color:var(--violet); white-space:nowrap; font-size:12px }
+        #channel::before { content:'·'; color:var(--muted); padding-right:9px }
+        #eRightTopDiv { margin-left:auto; display:flex; height:100%; flex:none }
+        #eRightTopDiv button { width:40px }
+        #eRightTopDiv svg { stroke:currentColor; stroke-width:1.3; fill:none; height:16px; width:16px }
+        #max .restore, #max.maximized .maximize { display:none }
+        #max.maximized .restore { display:block }
+        #close:hover { color:#fff; background:#ab394b }
+        @media(max-width:480px) { #WDVerSion { display:none } #eRightTopDiv button { width:31px } .identity { margin-right:8px; padding-left:8px; gap:4px } #channel::before { padding-right:4px } }
+        @media(prefers-reduced-motion:reduce) { button { transition:none } }
+    </style>
+</head>
+<body>
+    <div id="bgDiv"><img style="width:100%;height:100%" src="res/bg1.png" alt=""></div>
+    <div id="wbContainer">
+        <webview id="wb" preload="./script/electron_renderer.js" allowpopups nodeintegration></webview>
+    </div>
+    <div id="topDiv">
+        <button id="setting" aria-haspopup="menu" aria-label="三国杀菜单" title="打开功能菜单">
+            <img id="icon" class="icon" src="res/0.png" alt="">
+            <span id="WDVerSion">三国杀</span><span class="menu-label">菜单</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <div class="identity"><span id="profile"></span><span id="channel"></span></div>
+        <div id="eRightTopDiv">
+            <button id="min" title="最小化" aria-label="最小化"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5h11"/></svg></button>
+            <button id="max" title="最大化" aria-label="最大化"><svg viewBox="0 0 16 16" aria-hidden="true"><rect class="maximize" x="3" y="3" width="10" height="10" rx="1"/><path class="restore" d="M5 5V2.5h8.5V11H11 M2.5 5H11v8.5H2.5z"/></svg></button>
+            <button id="close" title="关闭窗口" aria-label="关闭窗口"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+        </div>
+    </div>
+    <script>window.loadElectronFrame();</script>
+</body>
+</html>
